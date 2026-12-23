@@ -40,7 +40,7 @@ public class AppPathsProfileTests
         {
             Environment.SetEnvironmentVariable(AppPaths.HomeEnvironmentVariable, null);
             var paths = AppPaths.Resolve();
-            Assert.EndsWith(Path.Combine("Stagecast", "Profiles"), paths.ProfilesDirectory);
+            Assert.EndsWith(Path.Combine("Stagecast Beta", "Profiles"), paths.ProfilesDirectory);
             Assert.DoesNotContain(paths.Root + Path.DirectorySeparatorChar, paths.ProfilesDirectory + Path.DirectorySeparatorChar);
         }
         finally

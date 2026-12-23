@@ -7,21 +7,21 @@
 #ifndef SourceDir
   #define SourceDir "..\dist\publish"
 #endif
-#define AppName "Stagecast"
+#define AppName "Stagecast Beta"
 #define AppExe "Stagecast.exe"
 #define WebView2Guid "{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}"
 
 [Setup]
-AppId={{6D2C8F54-3B0E-4C7A-9E51-5A1B7C0D4E32}
+AppId={{B7E41D93-5A28-4F6C-8C0A-2D9E13F7A6B5}
 AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
-AppPublisher=Stagecast
+AppPublisher=Stagecast Beta
 DefaultDirName={autopf}\{#AppName}
 DisableProgramGroupPage=yes
 DisableDirPage=auto
 OutputDir=..\dist
-OutputBaseFilename=Stagecast-Setup-{#AppVersion}
+OutputBaseFilename=Stagecast-Beta-Setup-{#AppVersion}
 SetupIconFile=..\src\Stagecast.App\stagecast.ico
 UninstallDisplayIcon={app}\{#AppExe}
 UninstallDisplayName={#AppName}
@@ -236,7 +236,7 @@ var
   Data: String;
 begin
   if CurUninstallStep <> usPostUninstall then Exit;
-  Data := ExpandConstant('{localappdata}\Stagecast');
+  Data := ExpandConstant('{localappdata}\Stagecast Beta');
   if DirExists(Data) then
     if SuppressibleMsgBox(FmtMessage(CustomMessage('RemoveData'), [Data]), mbConfirmation, MB_YESNO or MB_DEFBUTTON2, IDNO) = IDYES then
       DelTree(Data, True, True, True);

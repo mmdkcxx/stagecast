@@ -26,10 +26,29 @@ public partial class MainWindow
         return _engine.Active is DocumentTab { Document.PageCount: > 0 } active ? active.Document : null;
     }
 
-    /// <summary>Does what a clicker key means. Returns false when it does nothing (no document to turn).</summary>
+    /// <summary>True when there is something for the clicker to drive: a document to turn, or a web page on air to send keys to.</summary>
+    internal bool ClickerHasTarget() => ClickerTarget() is not null || _engine?.ProgramIsPage == true;
+
+    // What a web page (Google Slides, Canva, reveal.js...) understands as next, previous and first slide.
+    private static (string Key, string Code, int Vk)? WebKey(ClickerCommand command) => command switch
+    {
+        ClickerCommand.Next => ("ArrowRight", "ArrowRight", ClickerKeys.Right),
+        ClickerCommand.Previous => ("ArrowLeft", "ArrowLeft", ClickerKeys.Left),
+        ClickerCommand.Restart => ("Home", "Home", 0x24),
+        _ => null,
+    };
+
+    /// <summary>Does what a clicker key means. Returns false when it does nothing (no document to turn, no web page on air).</summary>
     internal async Task<bool> RunClickerAsync(ClickerCommand command)
     {
-        if (command == ClickerCommand.None || ClickerTarget() is not { } pdf) return false;
+        if (command == ClickerCommand.None) return false;
+        if (ClickerTarget() is not { } pdf)
+        {
+            // No document: a web page on air gets the key instead.
+            if (_engine is not { ProgramIsPage: true } engine) return false;
+            if (command == ClickerCommand.Blackout) { SetGate(Gate == GateMode.Blackout ? GateMode.Live : GateMode.Blackout); return true; }
+            return WebKey(command) is var (key, code, vk) && await engine.PressProgramKeyAsync(key, code, vk);
+        }
         switch (command)
         {
             case ClickerCommand.Next: await pdf.NextAsync(); break;
@@ -47,7 +66,7 @@ public partial class MainWindow
         int virtualKey = KeyInterop.VirtualKeyFromKey(key);
         var modifiers = Keyboard.Modifiers;
         ClickerCommand command = ClickerKeys.Map(virtualKey, (modifiers & ModifierKeys.Control) != 0, (modifiers & ModifierKeys.Alt) != 0, (modifiers & ModifierKeys.Shift) != 0);
-        if (command == ClickerCommand.None || ClickerTarget() is null) return false;
+        if (command == ClickerCommand.None || !ClickerHasTarget()) return false;
         // Space and Enter press a focused button, and Space is TAKE in Preview + Take: those keep their meaning.
         if (key is Key.Space or Key.Enter && Keyboard.FocusedElement is ButtonBase) return false;
         if (key == Key.Space && _tabs.PreviewMode) return false;
@@ -69,7 +88,9 @@ public partial class MainWindow
             {
                 _clickerHook = new ClickerHook((virtualKey, ctrl, alt, shift) =>
                 {
-                    if (!ClickerKeys.IsGlobalKey(virtualKey) || ClickerTarget() is null) return false;
+                    if (!ClickerKeys.IsGlobalKey(virtualKey) || !ClickerHasTarget()) return false;
+                    // While this window is active, typing in a text box or in a web page keeps its keys.
+                    if (IsActive && (Keyboard.FocusedElement is TextBox || _engine?.Active?.HasKeyboardFocus == true)) return false;
                     ClickerCommand command = ClickerKeys.Map(virtualKey, ctrl, alt, shift);
                     if (command == ClickerCommand.None) return false;
                     _ = Dispatcher.BeginInvoke(() => RunClickerAsync(command));

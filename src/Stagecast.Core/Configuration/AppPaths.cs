@@ -20,7 +20,7 @@ public sealed record AppPaths(string Root, string? ProfilesRoot = null)
         string? root = !string.IsNullOrWhiteSpace(rootOverride) ? rootOverride : Environment.GetEnvironmentVariable(HomeEnvironmentVariable);
         if (!string.IsNullOrWhiteSpace(root)) return new AppPaths(Path.GetFullPath(root));
         return new AppPaths(
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Stagecast"),
-            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Stagecast", "Profiles"));
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "Stagecast Beta"),
+            Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Stagecast Beta", "Profiles"));
     }
 }
