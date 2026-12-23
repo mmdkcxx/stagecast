@@ -3,6 +3,14 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/); versi mengikuti `<Version>` di
 `src/Stagecast.App/Stagecast.App.csproj` (sumber tunggal untuk exe, zip, dan installer).
 
+## [1.2.5] - 2026-12-23
+
+### Ditambahkan
+- Clicker (global dan di dalam jendela) kini bisa menggerakkan tab web yang sedang tayang: Next = panah kanan, Previous = panah kiri, F5 = Home, B atau titik = Blackout. Dokumen (PDF/PowerPoint) tetap didahulukan.
+
+### Diperbaiki
+- Clicker global tidak lagi mengambil tombol saat sedang mengetik di kotak teks atau halaman web di jendela Stagecast.
+
 ## [1.2.4] - 2026-11-08
 
 ### Diubah

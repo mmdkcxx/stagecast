@@ -762,6 +762,21 @@ public sealed partial class RenderEngine : IDisposable
 
     private bool _mouseErrorLogged;
 
+    /// <summary>True when the tab on air is a web page, so <see cref="PressProgramKeyAsync"/> has somewhere to send keys.</summary>
+    public bool ProgramIsPage => Program is PageTab;
+
+    /// <summary>Sends a key to the web page on air (a clicker turning slides of an online presentation). False when the tab on air is not a page or the browser refused.</summary>
+    public async Task<bool> PressProgramKeyAsync(string key, string code, int virtualKey)
+    {
+        if (Program is not PageTab page) return false;
+        try { await page.PressKeyAsync(key, code, virtualKey); return true; }
+        catch (Exception ex) when (ex is ArgumentException or COMException or InvalidOperationException or ObjectDisposedException)
+        {
+            _logger.LogWarning(ex, "Key {Key} could not be sent to the page on air", key);
+            return false;
+        }
+    }
+
     /// <summary>Gives keyboard focus to the page. The application window must be the active window for keys to arrive.</summary>
     public void FocusPage() => (_active as PageTab)?.Controller.MoveFocus(CoreWebView2MoveFocusReason.Programmatic);
 

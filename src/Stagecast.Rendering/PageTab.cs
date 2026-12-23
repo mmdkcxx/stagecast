@@ -54,5 +54,15 @@ public sealed class PageTab : StageTab
         Controller.Bounds = new System.Drawing.Rectangle(0, 0, width, height);
     }
 
+    /// <summary>Presses and releases a key inside the page through the DevTools protocol, so it works without the window or the page having the keyboard.</summary>
+    internal async Task PressKeyAsync(string key, string code, int virtualKey)
+    {
+        foreach (string type in new[] { "rawKeyDown", "keyUp" })
+        {
+            await Browser.CallDevToolsProtocolMethodAsync("Input.dispatchKeyEvent",
+                $"{{\"type\":\"{type}\",\"key\":\"{key}\",\"code\":\"{code}\",\"windowsVirtualKeyCode\":{virtualKey},\"nativeVirtualKeyCode\":{virtualKey}}}");
+        }
+    }
+
     internal override void Close() => Controller.Close();
 }
