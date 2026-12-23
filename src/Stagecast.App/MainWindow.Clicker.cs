@@ -65,7 +65,7 @@ public partial class MainWindow
         Key key = e.Key == Key.System ? e.SystemKey : e.Key;
         int virtualKey = KeyInterop.VirtualKeyFromKey(key);
         var modifiers = Keyboard.Modifiers;
-        ClickerCommand command = ClickerKeys.Map(virtualKey, (modifiers & ModifierKeys.Control) != 0, (modifiers & ModifierKeys.Alt) != 0, (modifiers & ModifierKeys.Shift) != 0);
+        ClickerCommand command = _clickerKeys.Map(virtualKey, (modifiers & ModifierKeys.Control) != 0, (modifiers & ModifierKeys.Alt) != 0, (modifiers & ModifierKeys.Shift) != 0);
         if (command == ClickerCommand.None || !ClickerHasTarget()) return false;
         // Space and Enter press a focused button, and Space is TAKE in Preview + Take: those keep their meaning.
         if (key is Key.Space or Key.Enter && Keyboard.FocusedElement is ButtonBase) return false;
@@ -88,10 +88,11 @@ public partial class MainWindow
             {
                 _clickerHook = new ClickerHook((virtualKey, ctrl, alt, shift) =>
                 {
-                    if (!ClickerKeys.IsGlobalKey(virtualKey) || !ClickerHasTarget()) return false;
+                    if (ClickerRecording && IsActive) return false; // the settings window is recording this key
+                    if (!_clickerKeys.IsGlobalKey(virtualKey) || !ClickerHasTarget()) return false;
                     // While this window is active, typing in a text box or in a web page keeps its keys.
                     if (IsActive && (Keyboard.FocusedElement is TextBox || _engine?.Active?.HasKeyboardFocus == true)) return false;
-                    ClickerCommand command = ClickerKeys.Map(virtualKey, ctrl, alt, shift);
+                    ClickerCommand command = _clickerKeys.Map(virtualKey, ctrl, alt, shift);
                     if (command == ClickerCommand.None) return false;
                     _ = Dispatcher.BeginInvoke(() => RunClickerAsync(command));
                     return true;

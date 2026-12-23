@@ -28,6 +28,9 @@ public sealed class AppConfig
     /// <summary>What the update notice remembers. Never anything that starts an update by itself.</summary>
     public UpdateConfig Updates { get; init; } = new();
 
+    /// <summary>The keys of the clicker the operator chose.</summary>
+    public ClickerConfig Clicker { get; init; } = new();
+
     /// <summary>Presets made by the operator. The built-in presets are never stored.</summary>
     public List<PresetEntry> Presets { get; init; } = [];
 
@@ -120,6 +123,18 @@ public sealed class PresetEntry
     public int Width { get; init; }
 
     public int Height { get; init; }
+}
+
+/// <summary>Virtual-key codes per clicker command. Null means the default keys; an empty list means no key.</summary>
+public sealed class ClickerConfig
+{
+    public List<int>? Next { get; init; }
+
+    public List<int>? Previous { get; init; }
+
+    public List<int>? Blackout { get; init; }
+
+    public List<int>? Restart { get; init; }
 }
 
 public sealed class UpdateConfig

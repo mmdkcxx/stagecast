@@ -592,6 +592,7 @@ public partial class MainWindow
     protected override void OnPreviewKeyDown(KeyEventArgs e)
     {
         base.OnPreviewKeyDown(e);
+        if (TryRecordClickerKey(e)) { e.Handled = true; return; }
         if (e.Key == Key.Escape && OpenModalName is not null)
         {
             CloseModal();

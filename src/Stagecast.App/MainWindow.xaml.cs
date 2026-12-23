@@ -31,6 +31,7 @@ public partial class MainWindow : Window
         InitStrips();
         _context = context;
         _config = context.Config.Config;
+        LoadClickerKeys(_config.Clicker);
         _logger = context.LoggerFactory.CreateLogger<MainWindow>();
         _presets = PresetCatalog.FromConfig(_config);
         _tabs = BuildTabList();
@@ -605,10 +606,12 @@ public partial class MainWindow : Window
             "ndi" => (NdiPanel, "NDI"),
             "omt" => (OmtPanel, "OMT (vMix)"),
             "audio" => (AudioPanel, "Audio"),
+            "clicker" => (ClickerPanel, "Tombol clicker"),
             _ => (StatsPanel, "Statistik"),
         };
+        CancelClickerRecording();
         _modalOpener ??= Keyboard.FocusedElement as UIElement;
-        foreach (var other in new UIElement[] { RenderPanel, ScreenPanel, NdiPanel, OmtPanel, AudioPanel, StatsPanel }) other.Visibility = Visibility.Collapsed;
+        foreach (var other in new UIElement[] { RenderPanel, ScreenPanel, NdiPanel, OmtPanel, AudioPanel, StatsPanel, ClickerPanel }) other.Visibility = Visibility.Collapsed;
         panel.Visibility = Visibility.Visible;
         ModalTitle.Text = title;
         ModalLayer.Visibility = Visibility.Visible;
@@ -637,6 +640,7 @@ public partial class MainWindow : Window
     internal void CloseModal()
     {
         if (OpenModalName is null) return;
+        CancelClickerRecording();
         ModalLayer.Visibility = Visibility.Collapsed;
         OpenModalName = null;
         _modalOpener?.Focus();
@@ -758,6 +762,7 @@ public partial class MainWindow : Window
             Ndi = _ndiConfig,
             Omt = _omtConfig,
             Updates = _updateConfig,
+            Clicker = _clickerConfig,
             Presets = _presets.ToEntries(),
             RecentSessions = [.. _recentSessions],
         };

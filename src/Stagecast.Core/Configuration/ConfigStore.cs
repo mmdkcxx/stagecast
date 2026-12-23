@@ -207,6 +207,7 @@ public sealed class ConfigStore
             Render = new RenderConfig { Width = width, Height = height, Fps = fps },
             Output = new OutputConfig { MonitorId = monitorId, Scale = scale, AlwaysOnTop = output.AlwaysOnTop },
             Updates = new UpdateConfig { SkippedVersion = input.Updates?.SkippedVersion, BannerShownVersion = input.Updates?.BannerShownVersion },
+            Clicker = input.Clicker ?? new ClickerConfig(),
             Presets = presets,
             RecentSessions = recent,
             Tabs = tabs,

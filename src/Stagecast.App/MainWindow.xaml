@@ -244,7 +244,8 @@
                                ToolTip="Zoom halaman mengubah isi halaman yang keluar, bukan hanya preview"/>
                     <Button x:Name="DetachButton" DockPanel.Dock="Right" Content="Jendela terpisah" Style="{StaticResource ToolButton}" Margin="0" Click="OnDetach" ToolTip="Pindahkan preview ke jendela sendiri (untuk monitor lain)"/>
                     <ToggleButton x:Name="ClickerGlobalButton" DockPanel.Dock="Right" Content="Clicker global" Style="{StaticResource ToolToggle}" Margin="0,0,8,0" Click="OnClickerGlobal"
-                                  ToolTip="Clicker (Page Down/Up, panah kiri/kanan) bekerja juga saat program lain yang aktif. Hanya selama dinyalakan; tidak tersimpan."/>
+                                  ToolTip="Clicker (Page Down/Up, panah, dan tombol tambahan) bekerja juga saat program lain yang aktif. Hanya selama dinyalakan; tidak tersimpan."/>
+                    <Button x:Name="ClickerKeysButton" DockPanel.Dock="Right" Content="Tombol clicker" Style="{StaticResource ToolButton}" Margin="0,0,8,0" Click="OnOpenClickerSettings" ToolTip="Atur tombol clicker"/>
                     <ToggleButton x:Name="EnlargeButton" DockPanel.Dock="Right" Content="Perbesar" Style="{StaticResource ToolToggle}" Margin="0,0,8,0" Click="OnEnlarge" ToolTip="Sembunyikan daftar tab"/>
                     <ToggleButton x:Name="InteractButton" DockPanel.Dock="Right" Content="Interaksi" Style="{StaticResource ToolToggle}" Margin="0,0,8,0" Click="OnInteract" ToolTip="Teruskan klik, gulir, dan ketik ke halaman. Esc melepas keyboard dari halaman."/>
                 </DockPanel>
@@ -436,6 +437,9 @@
                         <TextBlock x:Name="AudioNote" Style="{StaticResource Hint}" Margin="0,8,0,0"
                                    Text="Hanya tab yang tayang yang terdengar. Saat Freeze audio senyap; Blackout tidak memengaruhi audio."/>
                     </StackPanel>
+            </ScrollViewer>
+            <ScrollViewer x:Name="ClickerPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" MaxHeight="640">
+                <StackPanel x:Name="ClickerPanelBody" Margin="20"/>
             </ScrollViewer>
             <ScrollViewer x:Name="StatsPanel" Visibility="Collapsed" VerticalScrollBarVisibility="Auto" MaxHeight="640">
 <StackPanel Margin="20">

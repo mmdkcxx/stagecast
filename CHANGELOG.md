@@ -3,6 +3,12 @@
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/); versi mengikuti `<Version>` di
 `src/Stagecast.App/Stagecast.App.csproj` (sumber tunggal untuk exe, zip, dan installer).
 
+## [1.2.6] - 2026-12-23
+
+### Ditambahkan
+- Pengaturan "Tombol clicker": panduan 4 langkah dengan animasi (Maju, Mundur, Layar hitam, Slide pertama) yang merekam tombol clicker Anda, lalu kotak untuk mencobanya. Untuk clicker yang tombolnya berbeda.
+- Tombol yang direkam ditambahkan; tombol standar tetap bekerja. "Kembalikan ke standar" menghapus pengaturan.
+
 ## [1.2.5] - 2026-12-23
 
 ### Ditambahkan
